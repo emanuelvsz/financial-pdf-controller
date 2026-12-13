@@ -1,0 +1,624 @@
+[
+  {
+    "name": "Receita Operacional",
+    "group": "RENDA",
+    "kind": "income",
+    "active": true,
+    "position": 0,
+    "subcategories": [
+      {
+        "name": "Venda de Produto",
+        "active": true
+      },
+      {
+        "name": "Venda de Serviços",
+        "active": true
+      },
+      {
+        "name": "Venda de Serviços de reparo",
+        "active": true
+      },
+      {
+        "name": "Outro",
+        "active": true
+      }
+    ]
+  },
+  {
+    "name": "Acessorias",
+    "group": "Administrativas",
+    "kind": "expense",
+    "active": true,
+    "position": 1,
+    "subcategories": [
+      {
+        "name": "Contábil",
+        "active": true
+      },
+      {
+        "name": "Jurídico",
+        "active": true
+      },
+      {
+        "name": "Consultor",
+        "active": true
+      }
+    ]
+  },
+  {
+    "name": "Sistema De Gestão",
+    "group": "Administrativas",
+    "kind": "expense",
+    "active": true,
+    "position": 2,
+    "subcategories": [
+      {
+        "name": "Sistemas",
+        "active": true
+      },
+      {
+        "name": "Sistema auxiliar",
+        "active": true
+      }
+    ]
+  },
+  {
+    "name": "Escritório",
+    "group": "Administrativas",
+    "kind": "expense",
+    "active": true,
+    "position": 3,
+    "subcategories": [
+      {
+        "name": "Papelaria",
+        "active": true
+      },
+      {
+        "name": "Higiene e limpeza",
+        "active": true
+      },
+      {
+        "name": "Copa",
+        "active": true
+      },
+      {
+        "name": "Segurança Eletrônica",
+        "active": true
+      },
+      {
+        "name": "Móveis",
+        "active": true
+      },
+      {
+        "name": "Computadores e Periféricos",
+        "active": true
+      }
+    ]
+  },
+  {
+    "name": "Serviços Públicos",
+    "group": "Administrativas",
+    "kind": "expense",
+    "active": true,
+    "position": 4,
+    "subcategories": [
+      {
+        "name": "Água e esgoto",
+        "active": true
+      },
+      {
+        "name": "Telefone",
+        "active": true
+      },
+      {
+        "name": "Eletricidade",
+        "active": true
+      }
+    ]
+  },
+  {
+    "name": "Aluguel (Equipamento / Escritório)",
+    "group": "Administrativas",
+    "kind": "expense",
+    "active": true,
+    "position": 5,
+    "subcategories": [
+      {
+        "name": "Equipamentos",
+        "active": true
+      },
+      {
+        "name": "Escritório ",
+        "active": true
+      }
+    ]
+  },
+  {
+    "name": "Financeiro_(Fixo)",
+    "group": "Administrativas",
+    "kind": "expense",
+    "active": true,
+    "position": 6,
+    "subcategories": [
+      {
+        "name": "Conta bancária",
+        "active": true
+      },
+      {
+        "name": "Aluguel maquina de cartão",
+        "active": true
+      },
+      {
+        "name": "Cartório",
+        "active": true
+      },
+      {
+        "name": "Correios",
+        "active": true
+      }
+    ]
+  },
+  {
+    "name": "Dep. De Pessoal",
+    "group": "Administrativas",
+    "kind": "expense",
+    "active": true,
+    "position": 7,
+    "subcategories": [
+      {
+        "name": "Salários",
+        "active": true
+      },
+      {
+        "name": "Pro-labores",
+        "active": true
+      },
+      {
+        "name": "13 salário",
+        "active": true
+      },
+      {
+        "name": "Férias",
+        "active": true
+      },
+      {
+        "name": "Rescisão contratual",
+        "active": true
+      },
+      {
+        "name": "FGTS",
+        "active": true
+      },
+      {
+        "name": "INSS",
+        "active": true
+      },
+      {
+        "name": "Exames ocupacionais",
+        "active": true
+      },
+      {
+        "name": "Horas Hextras",
+        "active": true
+      }
+    ]
+  },
+  {
+    "name": "Recursos Humanos",
+    "group": "Administrativas",
+    "kind": "expense",
+    "active": true,
+    "position": 8,
+    "subcategories": [
+      {
+        "name": "EPI",
+        "active": true
+      },
+      {
+        "name": "Fardamento",
+        "active": true
+      }
+    ]
+  },
+  {
+    "name": "Tranporte_(Fixo)",
+    "group": "Administrativas",
+    "kind": "expense",
+    "active": true,
+    "position": 9,
+    "subcategories": [
+      {
+        "name": "IPVA",
+        "active": true
+      },
+      {
+        "name": "Licenciamento",
+        "active": true
+      },
+      {
+        "name": "Proteção / seguro",
+        "active": true
+      }
+    ]
+  },
+  {
+    "name": "Depreciação",
+    "group": "Administrativas",
+    "kind": "expense",
+    "active": true,
+    "position": 10,
+    "subcategories": [
+      {
+        "name": "Veículo",
+        "active": true
+      },
+      {
+        "name": "Prédio",
+        "active": true
+      },
+      {
+        "name": "Computadores.",
+        "active": true
+      }
+    ]
+  },
+  {
+    "name": "Comercial",
+    "group": "DESPESAS VARIÁVEIS",
+    "kind": "expense",
+    "active": true,
+    "position": 11,
+    "subcategories": [
+      {
+        "name": "Vendas",
+        "active": true
+      },
+      {
+        "name": "Refeições",
+        "active": true
+      },
+      {
+        "name": "Combustível",
+        "active": true
+      }
+    ]
+  },
+  {
+    "name": "Marketing",
+    "group": "DESPESAS VARIÁVEIS",
+    "kind": "expense",
+    "active": true,
+    "position": 12,
+    "subcategories": [
+      {
+        "name": "Papelaria (folder, cartão visitas, etc)",
+        "active": true
+      },
+      {
+        "name": "Site / Internet / APP",
+        "active": true
+      },
+      {
+        "name": "Mídias / Propagandas",
+        "active": true
+      },
+      {
+        "name": "Realizações de eventos",
+        "active": true
+      },
+      {
+        "name": "Prestadores de serviços de marketing",
+        "active": true
+      }
+    ]
+  },
+  {
+    "name": "Transporte_(Variável)",
+    "group": "DESPESAS VARIÁVEIS",
+    "kind": "expense",
+    "active": true,
+    "position": 13,
+    "subcategories": [
+      {
+        "name": "Combustível",
+        "active": true
+      },
+      {
+        "name": "Manutenção",
+        "active": true
+      },
+      {
+        "name": "Multas",
+        "active": true
+      },
+      {
+        "name": "Higiene e limpeza",
+        "active": true
+      },
+      {
+        "name": "Locação",
+        "active": true
+      },
+      {
+        "name": "Estacionamento",
+        "active": true
+      },
+      {
+        "name": "Frete",
+        "active": true
+      }
+    ]
+  },
+  {
+    "name": "Fornecedores",
+    "group": "DESPESAS VARIÁVEIS",
+    "kind": "expense",
+    "active": true,
+    "position": 14,
+    "subcategories": [
+      {
+        "name": "EQUIPAMENTO",
+        "active": true
+      },
+      {
+        "name": "PEÇAS",
+        "active": true
+      },
+      {
+        "name": "FERRAMENTAS PARA USO DA OFICINA",
+        "active": true
+      },
+      {
+        "name": "PRODUTOS CORRELATOS PARA USO",
+        "active": true
+      },
+      {
+        "name": "PRODUTOS CORRELATOS PARA VENDA",
+        "active": true
+      },
+      {
+        "name": "Prestadores de serviços (MÃO DE OBRA)",
+        "active": true
+      },
+      {
+        "name": "ALUGUEL DE EQUIPAMENTO ",
+        "active": true
+      }
+    ]
+  },
+  {
+    "name": "Tributos",
+    "group": "DESPESAS VARIÁVEIS",
+    "kind": "expense",
+    "active": true,
+    "position": 15,
+    "subcategories": [
+      {
+        "name": "Simples Nascional",
+        "active": true
+      },
+      {
+        "name": "Imposto",
+        "active": true
+      }
+    ]
+  },
+  {
+    "name": "Financeiro_(Variável)",
+    "group": "DESPESAS VARIÁVEIS",
+    "kind": "expense",
+    "active": true,
+    "position": 16,
+    "subcategories": [
+      {
+        "name": "Tarifa de maquineta",
+        "active": true
+      },
+      {
+        "name": "Tarifa de boleto",
+        "active": true
+      },
+      {
+        "name": "Tarifa de devolução cheque",
+        "active": true
+      },
+      {
+        "name": "Tarifa de pagamento salário",
+        "active": true
+      },
+      {
+        "name": "Tarifa de empréstimo",
+        "active": true
+      },
+      {
+        "name": "Tarifa de PIX",
+        "active": true
+      },
+      {
+        "name": "Tarifa de transferência",
+        "active": true
+      },
+      {
+        "name": "Tarifa de CONTA CORRENTE PJ (cestas)",
+        "active": true
+      }
+    ]
+  },
+  {
+    "name": "Operacional ",
+    "group": "DESPESAS VARIÁVEIS",
+    "kind": "expense",
+    "active": true,
+    "position": 17,
+    "subcategories": [
+      {
+        "name": "Refeições",
+        "active": true
+      }
+    ]
+  },
+  {
+    "name": "Gerenciais",
+    "group": "DESPESAS VARIÁVEIS",
+    "kind": "expense",
+    "active": true,
+    "position": 18,
+    "subcategories": [
+      {
+        "name": "Bonificação",
+        "active": true
+      },
+      {
+        "name": "Diarista",
+        "active": true
+      },
+      {
+        "name": "Confraternização",
+        "active": true
+      },
+      {
+        "name": "Viagens",
+        "active": true
+      },
+      {
+        "name": "Hospedagens",
+        "active": true
+      },
+      {
+        "name": "Refeições",
+        "active": true
+      },
+      {
+        "name": "Estacionamento",
+        "active": true
+      },
+      {
+        "name": "Consultorias",
+        "active": true
+      },
+      {
+        "name": "Treinamentos",
+        "active": true
+      },
+      {
+        "name": "Manutenção predial",
+        "active": true
+      },
+      {
+        "name": "Patrocínio",
+        "active": true
+      },
+      {
+        "name": "Manutenção de máquinas",
+        "active": true
+      },
+      {
+        "name": "Outro",
+        "active": true
+      }
+    ]
+  },
+  {
+    "name": "Investimentos Em Bens Materiais",
+    "group": "DESPESAS VARIÁVEIS",
+    "kind": "expense",
+    "active": true,
+    "position": 19,
+    "subcategories": [
+      {
+        "name": "Compra de equipamentos de informática",
+        "active": true
+      },
+      {
+        "name": "Estrutura / Reformas",
+        "active": true
+      },
+      {
+        "name": "Mobiliário",
+        "active": true
+      },
+      {
+        "name": "Compra de veículos",
+        "active": true
+      },
+      {
+        "name": "Investimentos em bens material",
+        "active": true
+      }
+    ]
+  },
+  {
+    "name": "Receita Não Operacional",
+    "group": "NÃO OPERACIONAL",
+    "kind": "income",
+    "active": true,
+    "position": 20,
+    "subcategories": [
+      {
+        "name": "Aporte dos Sócios",
+        "active": true
+      },
+      {
+        "name": "Capital De Giro Contratação",
+        "active": true
+      },
+      {
+        "name": "Rendimentos Aplicações",
+        "active": true
+      },
+      {
+        "name": "Resgate Investimento",
+        "active": true
+      },
+      {
+        "name": "Outro",
+        "active": true
+      }
+    ]
+  },
+  {
+    "name": "Despesa Não Operacional",
+    "group": "NÃO OPERACIONAL",
+    "kind": "expense",
+    "active": true,
+    "position": 21,
+    "subcategories": [
+      {
+        "name": "Aplicação",
+        "active": true
+      },
+      {
+        "name": "Pagamento de empréstimo",
+        "active": true
+      },
+      {
+        "name": "Juros bancários e por atraso",
+        "active": true
+      },
+      {
+        "name": "Pagamento de dívidas passadas",
+        "active": true
+      },
+      {
+        "name": "Distribuição de lucros",
+        "active": true
+      },
+      {
+        "name": "Juros de antecipação de recebíveis",
+        "active": true
+      },
+      {
+        "name": "FALTA DESTINO",
+        "active": true
+      },
+      {
+        "name": "Juros de empréstimos (acordos terceiros)",
+        "active": true
+      },
+      {
+        "name": "Seguro de empréstimo / Vida / predio",
+        "active": true
+      }
+    ]
+  }
+]
