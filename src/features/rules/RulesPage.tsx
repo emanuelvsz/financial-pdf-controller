@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react';
+import { cn } from '@/lib/utils';
 import { toast } from 'sonner';
 import { ListChecks, Pencil, Plus, Trash2 } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
@@ -24,12 +25,28 @@ const TYPES = [
   'Imposto Cheque especial',
   'Juros Limite credito P. juridica',
 ];
+const ALL = '__all';
+const TRANSFERS = 'Transferências';
+const NONE = 'Sem categoria';
+const groupOf = (r: Rule) => (r.kind === 'transfer' ? TRANSFERS : r.kind === 'ignore' ? NONE : r.category || NONE);
+
 const KIND_LABEL: Record<EntryKind, string> = { expense: 'Despesa', income: 'Receita', transfer: 'Transferência', ignore: 'Ignorar' };
 
 export function RulesPage() {
   const rules = useRules();
   const [editing, setEditing] = useState<Rule | 'new' | null>(null);
+  const [tab, setTab] = useState(ALL);
   const sorted = useMemo(() => [...rules].sort((a, b) => a.name.localeCompare(b.name, 'pt-BR')), [rules]);
+
+  const tabs = useMemo(() => {
+    const count = new Map<string, number>();
+    for (const r of sorted) count.set(groupOf(r), (count.get(groupOf(r)) ?? 0) + 1);
+    const names = [...count.keys()].filter((k) => k !== TRANSFERS && k !== NONE).sort((a, b) => a.localeCompare(b, 'pt-BR'));
+    const extra = [TRANSFERS, NONE].filter((k) => count.has(k));
+    return [ALL, ...names, ...extra].map((k) => ({ key: k, n: k === ALL ? sorted.length : (count.get(k) ?? 0) }));
+  }, [sorted]);
+  const current = tabs.some((t) => t.key === tab) ? tab : ALL;
+  const shown = current === ALL ? sorted : sorted.filter((r) => groupOf(r) === current);
 
   return (
     <>
@@ -43,6 +60,20 @@ export function RulesPage() {
           </Button>
         }
       />
+      <div className="mb-3 flex flex-wrap gap-1.5">
+        {tabs.map((t) => (
+          <button
+            key={t.key}
+            onClick={() => setTab(t.key)}
+            className={cn(
+              'rounded-full border px-3 py-1 text-xs font-medium',
+              current === t.key ? 'border-primary bg-primary-soft text-accent-foreground' : 'bg-card text-muted-foreground hover:bg-muted',
+            )}
+          >
+            {t.key === ALL ? 'Todas' : t.key.trim()} <span className="tabular-nums">({t.n})</span>
+          </button>
+        ))}
+      </div>
       <Card className="overflow-hidden">
         {sorted.length === 0 ? (
           <EmptyState icon={ListChecks} title="Nenhuma regra" description="Crie uma regra ou corrija um lançamento na tela de importação." />
@@ -58,7 +89,7 @@ export function RulesPage() {
               </tr>
             </Thead>
             <tbody>
-              {sorted.map((r) => (
+              {shown.map((r) => (
                 <tr key={r.id} className="border-b last:border-0">
                   <Td>
                     <input
