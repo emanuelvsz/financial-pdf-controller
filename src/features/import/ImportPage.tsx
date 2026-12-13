@@ -6,11 +6,10 @@ import {
   Download,
   FileSpreadsheet,
   FileUp,
-  Send,
+  CheckCheck,
   Wand2,
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import { SendDialog } from './SendDialog';
 import { Badge } from '@/components/ui/badge';
 import { Card } from '@/components/ui/card';
 import { Input, Select } from '@/components/ui/input';
@@ -71,7 +70,6 @@ export function ImportPage() {
   const [filter, setFilter] = useState<Filter>('all');
   const [search, setSearch] = useState('');
   const [alreadyImported, setAlreadyImported] = useState<string | null>(null);
-  const [sendOpen, setSendOpen] = useState(false);
   const pdfInput = useRef<HTMLInputElement>(null);
   const sheetInput = useRef<HTMLInputElement>(null);
 
@@ -208,8 +206,7 @@ export function ImportPage() {
 
   async function copy() {
     await navigator.clipboard.writeText(toTsv(lines));
-    toast.success(`${lines.length} linha(s) copiadas. Cole na 1ª célula vazia de DATA.`);
-    void markDone();
+    toast.success(`${lines.length} linha(s) copiadas. Cole na 1ª célula vazia da coluna DATA, depois confirme em “Já colei na planilha”.`);
   }
   function download() {
     const url = URL.createObjectURL(new Blob([toCsv(lines)], { type: 'text/csv;charset=utf-8' }));
@@ -218,7 +215,6 @@ export function ImportPage() {
     a.download = `lancamentos-${statement?.periodFrom ?? 'extrato'}-a-${statement?.periodTo ?? ''}.csv`;
     a.click();
     URL.revokeObjectURL(url);
-    void markDone();
   }
   async function markDone() {
     if (!statement) return;
@@ -438,13 +434,13 @@ export function ImportPage() {
                 <Download />
                 CSV
               </Button>
-              <Button variant="outline" disabled={lines.length === 0} onClick={() => void copy()}>
+              <Button disabled={lines.length === 0} onClick={() => void copy()}>
                 <Copy />
-                Copiar
+                Copiar para o Excel
               </Button>
-              <Button disabled={lines.length === 0} onClick={() => setSendOpen(true)}>
-                <Send />
-                Enviar para o Google Sheets
+              <Button variant="secondary" disabled={lines.length === 0 || Boolean(alreadyImported)} onClick={() => void markDone()}>
+                <CheckCheck />
+                Já colei na planilha
               </Button>
             </div>
           </Card>
@@ -462,7 +458,6 @@ export function ImportPage() {
           </details>
         </div>
       )}
-      <SendDialog open={sendOpen} onOpenChange={setSendOpen} lines={lines} onSent={() => void markDone()} />
     </>
   );
 }

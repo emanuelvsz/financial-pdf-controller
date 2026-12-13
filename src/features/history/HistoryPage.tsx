@@ -1,5 +1,6 @@
 import { useLiveQuery } from 'dexie-react-hooks';
-import { History } from 'lucide-react';
+import { History, Trash2 } from 'lucide-react';
+import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
 import { Table, Td, Th, Thead } from '@/components/ui/table';
 import { EmptyState } from '@/components/shared/empty-state';
@@ -14,11 +15,11 @@ export function HistoryPage() {
     <>
       <PageHeader
         title="Histórico de importações"
-        description="Extratos já lançados na planilha."
+        description="Extratos que você confirmou como colados na planilha."
       />
       <Card className="overflow-hidden">
         {imports.length === 0 ? (
-          <EmptyState icon={History} title="Nenhuma importação registrada" description="Aparecem aqui depois de enviados." />
+          <EmptyState icon={History} title="Nenhuma importação registrada" description="Aparecem aqui quando você confirma que colou na planilha." />
         ) : (
           <Table>
             <Thead>
@@ -29,6 +30,7 @@ export function HistoryPage() {
                 <Th className="text-right">Linhas</Th>
                 <Th className="text-right">Entradas</Th>
                 <Th className="text-right">Saídas</Th>
+                <Th className="w-12" />
               </tr>
             </Thead>
             <tbody>
@@ -40,6 +42,16 @@ export function HistoryPage() {
                   <Td className="text-right tabular-nums">{i.lines}</Td>
                   <Td className="text-success text-right tabular-nums">{formatBRL(i.incomeCents)}</Td>
                   <Td className="text-destructive text-right tabular-nums">{formatBRL(i.expenseCents)}</Td>
+                  <Td>
+                    <Button
+                      variant="ghost"
+                      size="icon"
+                      title="Remover este registro"
+                      onClick={() => confirm('Remover este registro do histórico? A planilha não é alterada.') && void db.imports.delete(i.id!)}
+                    >
+                      <Trash2 />
+                    </Button>
+                  </Td>
                 </tr>
               ))}
             </tbody>
