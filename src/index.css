@@ -32,6 +32,36 @@
   --radius: 0.625rem;
 }
 
+
+/* Dark theme: same roles as :root, tuned for a dark money-green look. */
+.dark {
+  color-scheme: dark;
+  --background: #0d1613;
+  --foreground: #e3ede8;
+  --card: #14201c;
+  --card-foreground: #e3ede8;
+  --primary: #2fae84;
+  --primary-foreground: #03261b;
+  --primary-soft: #173a2f;
+  --secondary: #1a2924;
+  --secondary-foreground: #e3ede8;
+  --muted: #1a2924;
+  --muted-foreground: #90a69d;
+  --accent: #173a2f;
+  --accent-foreground: #8fe3c3;
+  --destructive: #f07a73;
+  --destructive-soft: #3b1c1a;
+  --warning: #f2ab5c;
+  --warning-soft: #3a2a12;
+  --success: #4cc791;
+  --success-soft: #173a2f;
+  --info: #70b3f2;
+  --info-soft: #15283d;
+  --border: #24352f;
+  --input: #30453c;
+  --ring: #2fae84;
+}
+
 @theme inline {
   --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
   --color-background: var(--background);
@@ -96,7 +126,7 @@
 }
 [data-sonner-toast] {
   font-size: 0.875rem;
-  box-shadow: 0 4px 16px rgba(17, 35, 29, 0.1);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
 }
 [data-sonner-toast] [data-close-button] {
   background: var(--card);

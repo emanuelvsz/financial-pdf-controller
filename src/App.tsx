@@ -4,6 +4,8 @@ import { FileUp, History, ListChecks, Tags } from 'lucide-react';
 import { ensureSeeded } from '@/db/db';
 import { initBackup } from '@/db/backup';
 import { cn } from '@/lib/utils';
+import { useTheme } from '@/lib/theme';
+import { ThemeSwitch } from '@/components/shared/theme-switch';
 import { ImportPage } from '@/features/import/ImportPage';
 import { CategoriesPage } from '@/features/categories/CategoriesPage';
 import { RulesPage } from '@/features/rules/RulesPage';
@@ -31,6 +33,7 @@ type PageId = (typeof SECTIONS)[number]['items'][number]['id'];
 const fromHash = (): PageId => (PAGES.find((p) => p.id === location.hash.slice(1))?.id as PageId | undefined) ?? 'import';
 
 export function App() {
+  const [theme] = useTheme();
   const [page, setPage] = useState<PageId>(fromHash);
   const [ready, setReady] = useState(false);
 
@@ -45,7 +48,7 @@ export function App() {
     <div className="flex min-h-screen">
       <aside className="bg-card hidden w-60 shrink-0 flex-col border-r md:flex">
         <div className="flex flex-col items-center px-5 pt-4 pb-5 text-center">
-          <img src="/logo.svg" alt="Lira Locações" className="w-28" />
+          <img src="/logo.svg" alt="Lira Locações" className="w-28 rounded-lg dark:bg-white dark:p-1.5" />
           <p className="text-muted-foreground mt-2 text-xs font-medium">Controle Financeiro</p>
         </div>
         <nav className="flex flex-col gap-5 px-3">
@@ -68,9 +71,10 @@ export function App() {
             </div>
           ))}
         </nav>
-        <p className="text-muted-foreground mt-auto px-5 py-4 text-xs">
-          Dados só neste navegador.
-        </p>
+        <div className="mt-auto flex flex-col gap-3 px-5 py-4">
+          <ThemeSwitch className="self-start" />
+          <p className="text-muted-foreground text-xs">Dados só neste navegador.</p>
+        </div>
       </aside>
       <div className="min-w-0 flex-1">
         <nav className="bg-card flex gap-1 overflow-x-auto border-b px-3 py-2 md:hidden">
@@ -86,6 +90,7 @@ export function App() {
               {label}
             </a>
           ))}
+          <ThemeSwitch className="ml-auto shrink-0" />
         </nav>
         <main className="mx-auto max-w-[1180px] p-5 md:p-8">
           {!ready ? null : page === 'import' ? (
@@ -99,7 +104,7 @@ export function App() {
           )}
         </main>
       </div>
-      <Toaster position="bottom-right" />
+      <Toaster position="bottom-right" theme={theme} />
     </div>
   );
 }
