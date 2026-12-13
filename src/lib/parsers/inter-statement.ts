@@ -17,7 +17,12 @@ export type RawTransaction = {
   index: number;
 };
 
+export type Bank = 'inter' | 'bradesco';
+
 export type ParsedStatement = {
+  bank: Bank;
+  /** Name of the account/card in the spreadsheet's CONTA/CARTÃO column. */
+  account: string;
   holder: string;
   document: string;
   periodFrom: string | null;
@@ -58,6 +63,8 @@ export function counterpartyOf(memo: string): string {
  */
 export function parseInterStatementLines(lines: string[]): ParsedStatement {
   const result: ParsedStatement = {
+    bank: 'inter',
+    account: 'BANCO INTER P.J.',
     holder: '',
     document: '',
     periodFrom: null,

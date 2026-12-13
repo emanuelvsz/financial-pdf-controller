@@ -25,6 +25,7 @@ export function HistoryPage() {
             <Thead>
               <tr>
                 <Th>Registrado em</Th>
+                <Th>Conta</Th>
                 <Th>Arquivo</Th>
                 <Th>Período</Th>
                 <Th className="text-right">Linhas</Th>
@@ -37,6 +38,7 @@ export function HistoryPage() {
               {imports.map((i) => (
                 <tr key={i.id} className="border-b last:border-0">
                   <Td>{formatDateTime(i.createdAt)}</Td>
+                  <Td>{i.account ?? 'BANCO INTER P.J.'}</Td>
                   <Td className="max-w-64 truncate">{i.fileName}</Td>
                   <Td>{i.periodFrom && i.periodTo ? `${formatDate(i.periodFrom)} a ${formatDate(i.periodTo)}` : '—'}</Td>
                   <Td className="text-right tabular-nums">{i.lines}</Td>

@@ -22,7 +22,7 @@ import { StatCard } from '@/components/shared/stat-card';
 import { db, setMeta, type SheetSnapshot } from '@/db/db';
 import { mergeCategories, saveAccounts, saveRule } from '@/db/store';
 import { categoriesFromBudget, accountsFromSheet } from '@/lib/categories';
-import { MAIN_ACCOUNT, type Rule } from '@/lib/classify';
+import type { Rule } from '@/lib/classify';
 import { formatDate, sha256Hex } from '@/lib/format';
 import { useAccounts, useCategories, useRules, useSheetSnapshot } from '@/lib/hooks';
 import { formatBRL } from '@/lib/money';
@@ -32,7 +32,8 @@ import { usePaged } from '@/lib/use-paged';
 import { useSort, useSorted } from '@/lib/use-sort';
 import { cn } from '@/lib/utils';
 import { openWorkbook } from '@/lib/xlsx-read';
-import { parseInterStatementLines, type ParsedStatement } from '@/lib/parsers/inter-statement';
+import { BANK_LABEL, parseStatementPdf } from '@/lib/parsers';
+import type { ParsedStatement } from '@/lib/parsers/inter-statement';
 import { buildRows, type EditableRow } from './build-rows';
 import { SubcategorySelect } from './CategorySelect';
 
@@ -45,15 +46,10 @@ const IGNORE = '__ignore';
 const needsCategory = (r: EditableRow) => r.kind !== 'transfer' && r.kind !== 'ignore' && !r.category;
 
 async function readPdf(file: File) {
-  const [pdfjs, worker, { extractPdfLines }] = await Promise.all([
-    import('pdfjs-dist'),
-    import('pdfjs-dist/build/pdf.worker.min.mjs?url'),
-    import('@/lib/pdf-text'),
-  ]);
+  const [pdfjs, worker] = await Promise.all([import('pdfjs-dist'), import('pdfjs-dist/build/pdf.worker.min.mjs?url')]);
   pdfjs.GlobalWorkerOptions.workerSrc = worker.default;
   const buffer = await file.arrayBuffer();
-  const lines = await extractPdfLines(buffer, pdfjs);
-  return { statement: parseInterStatementLines(lines), hash: await sha256Hex(buffer) };
+  return { statement: await parseStatementPdf(buffer, pdfjs), hash: await sha256Hex(buffer) };
 }
 
 export function ImportPage() {
@@ -78,8 +74,14 @@ export function ImportPage() {
     [categories],
   );
   const ctx = useMemo(
-    () => ({ rules, history: sheet?.entries ?? [], validCategories: activeCategoryNames }),
-    [rules, sheet, activeCategoryNames],
+    () => ({
+      account: statement?.account,
+      bank: statement?.bank,
+      rules,
+      history: sheet?.entries ?? [],
+      validCategories: activeCategoryNames,
+    }),
+    [statement, rules, sheet, activeCategoryNames],
   );
 
   // Re-apply rules / sheet history to rows the user has not touched whenever they change.
@@ -93,7 +95,7 @@ export function ImportPage() {
     setBusy(true);
     try {
       const { statement: st, hash: h } = await readPdf(file);
-      if (st.transactions.length === 0) throw new Error('Não encontrei lançamentos neste PDF. É um extrato do Inter?');
+      if (st.transactions.length === 0) throw new Error('Não encontrei lançamentos neste PDF. É um extrato do Inter ou do Bradesco?');
       const previous = await db.imports.where('fileHash').equals(h).first();
       setAlreadyImported(previous ? previous.createdAt : null);
       setRows([]);
@@ -197,12 +199,12 @@ export function ImportPage() {
   const byCategory = useMemo(() => {
     const map = new Map<string, number>();
     for (const l of lines) {
-      if (l.account !== MAIN_ACCOUNT) continue;
+      if (l.account !== statement?.account) continue;
       const k = l.category ? `${l.category} / ${l.subcategory || '—'}` : 'Transferências / sem categoria';
       map.set(k, (map.get(k) ?? 0) + l.cents);
     }
     return [...map.entries()].sort((a, b) => Math.abs(b[1]) - Math.abs(a[1]));
-  }, [lines]);
+  }, [lines, statement]);
 
   async function copy() {
     await navigator.clipboard.writeText(toTsv(lines));
@@ -221,6 +223,7 @@ export function ImportPage() {
     await db.imports.add({
       createdAt: new Date().toISOString(),
       fileName,
+      account: statement.account,
       fileHash: hash,
       periodFrom: statement.periodFrom,
       periodTo: statement.periodTo,
@@ -235,7 +238,7 @@ export function ImportPage() {
   const calcFinal = statement?.transactions.at(-1)?.balanceCents ?? null;
   const balanceOk =
     statement && statement.balanceErrors.length === 0 && (statement.finalBalanceCents === null || statement.finalBalanceCents === calcFinal);
-  const otherAccounts = accounts.filter((a) => a !== MAIN_ACCOUNT);
+  const otherAccounts = accounts.filter((a) => a !== statement?.account);
 
   const FilterChip = ({ id, label, n }: { id: Filter; label: string; n: number }) => (
     <button
@@ -287,7 +290,7 @@ export function ImportPage() {
           <EmptyState
             icon={FileUp}
             title={busy ? 'Lendo o PDF…' : 'Arraste o extrato em PDF aqui'}
-            description="Extrato do Banco Inter PJ. Lido só no seu navegador."
+            description="Extrato do Banco Inter ou do Bradesco. Lido só no seu navegador."
             action={
               <Button onClick={() => pdfInput.current?.click()} disabled={busy}>
                 Escolher PDF
@@ -310,7 +313,7 @@ export function ImportPage() {
               value={statement.periodFrom && statement.periodTo ? `${formatDate(statement.periodFrom)} a ${formatDate(statement.periodTo)}` : '—'}
               hint={
                 <>
-                  {statement.transactions.length} lançamentos ·{' '}
+                  {BANK_LABEL[statement.bank]} · {statement.transactions.length} lançamentos ·{' '}
                   {balanceOk ? <span className="text-success">saldo confere</span> : <span className="text-destructive">saldo não confere</span>}
                 </>
               }
@@ -391,7 +394,7 @@ export function ImportPage() {
                       <Td className="min-w-48">
                         {r.kind === 'transfer' ? (
                           <Select className="h-8" value={r.counterAccount} aria-label="Outra conta" onChange={(e) => update(r.id, { counterAccount: e.target.value })}>
-                            <option value="">Sem contrapartida</option>
+                            <option value="">Só este lado</option>
                             {otherAccounts.map((a) => (
                               <option key={a} value={a}>
                                 {r.cents < 0 ? 'Para' : 'De'}: {a}

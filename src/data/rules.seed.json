@@ -3,31 +3,40 @@
     "id": "seed-iof",
     "name": "IOF adicional",
     "text": "IOF",
-    "types": ["Imposto IOF Adicional"],
+    "types": [
+      "Imposto IOF Adicional"
+    ],
     "kind": "expense",
     "description": "IMPOSTO IOF ADICIONAL",
     "category": "Despesa Não Operacional",
-    "subcategory": "Juros bancários e por atraso"
+    "subcategory": "Juros bancários e por atraso",
+    "bank": "inter"
   },
   {
     "id": "seed-cheque-especial",
     "name": "Imposto cheque especial",
     "text": "CHEQUE ESPECIAL",
-    "types": ["Imposto Cheque especial"],
+    "types": [
+      "Imposto Cheque especial"
+    ],
     "kind": "expense",
     "description": "IMPOSTO CHEQUE ESPECIAL",
     "category": "Despesa Não Operacional",
-    "subcategory": "Juros bancários e por atraso"
+    "subcategory": "Juros bancários e por atraso",
+    "bank": "inter"
   },
   {
     "id": "seed-juros-limite",
     "name": "Juros do limite de crédito",
     "text": "JUROS LIMITE",
-    "types": ["Juros Limite credito P. juridica"],
+    "types": [
+      "Juros Limite credito P. juridica"
+    ],
     "kind": "expense",
     "description": "JUROS LIMITE CREDITO P, JURIDICA",
     "category": "Despesa Não Operacional",
-    "subcategory": "Juros bancários e por atraso"
+    "subcategory": "Juros bancários e por atraso",
+    "bank": "inter"
   },
   {
     "id": "seed-simples",
@@ -44,22 +53,28 @@
     "text": "FATURA CARTAO INTER",
     "kind": "transfer",
     "description": "PAGAMENTO DE FATURA DO CARTAO INTER",
-    "counterAccount": "CARTÃO B.INTER P.J."
+    "counterAccount": "CARTÃO B.INTER P.J.",
+    "bank": "inter"
   },
   {
     "id": "seed-self-bradesco",
     "name": "Repasse da própria empresa (Bradesco)",
     "text": "LIRA LOCACOES",
-    "types": ["Pix recebido"],
+    "types": [
+      "Pix recebido"
+    ],
     "kind": "transfer",
     "description": "REPASSE (BRADESCO PARA INTER PJ)",
-    "counterAccount": "BRADESCO"
+    "counterAccount": "BRADESCO",
+    "bank": "inter"
   },
   {
     "id": "seed-self-out",
     "name": "Repasse da própria empresa (saída)",
     "text": "LIRA LOCACOES",
-    "types": ["Pix enviado"],
+    "types": [
+      "Pix enviado"
+    ],
     "kind": "transfer",
     "description": "REPASSE ENTRE CONTAS"
   },
@@ -94,7 +109,9 @@
     "id": "seed-sistema",
     "name": "Sistema de locação",
     "text": "PAGAMENTO DO SISTEMA",
-    "types": ["Pagamento de Titulo"],
+    "types": [
+      "Pagamento de Titulo"
+    ],
     "kind": "expense",
     "description": "SISTEMA DE LOCAÇÃO (ADM INFORMATICA)",
     "category": "Sistema De Gestão",
@@ -104,7 +121,9 @@
     "id": "seed-mercadoria",
     "name": "Compra de mercadoria",
     "text": "COMPRA DE MERCADORIA",
-    "types": ["Pagamento de Titulo"],
+    "types": [
+      "Pagamento de Titulo"
+    ],
     "kind": "expense",
     "description": "COMPRA DE MERCADORIA PARA VENDA",
     "category": "Fornecedores",
@@ -114,17 +133,22 @@
     "id": "seed-maquineta",
     "name": "Crédito da maquineta (débito)",
     "text": "CARTAO DE DEBITO",
-    "types": ["Credito domicilio cartao"],
+    "types": [
+      "Credito domicilio cartao"
+    ],
     "kind": "income",
     "description": "LOCAÇÃO (MAQUINETA - DÉBITO)",
     "category": "Receita Operacional",
-    "subcategory": "Venda de Serviços"
+    "subcategory": "Venda de Serviços",
+    "bank": "inter"
   },
   {
     "id": "seed-adriano",
     "name": "José Adriano (diária)",
     "text": "ADRIANO ANSELMO",
-    "types": ["Pix enviado"],
+    "types": [
+      "Pix enviado"
+    ],
     "kind": "expense",
     "description": "JOSÉ ADRIANO",
     "category": "Dep. De Pessoal",
@@ -134,10 +158,64 @@
     "id": "seed-pix-recebido",
     "name": "Pix recebido de cliente (locação)",
     "text": "",
-    "types": ["Pix recebido"],
+    "types": [
+      "Pix recebido"
+    ],
     "kind": "income",
     "description": "LOCAÇÃO ({NAME})",
     "category": "Receita Operacional",
     "subcategory": "Venda de Serviços"
+  },
+  {
+    "id": "seed-br-rentab",
+    "name": "Rendimento Invest Fácil",
+    "text": "RENTAB",
+    "types": [
+      "Rentabilidade invest fácil"
+    ],
+    "kind": "income",
+    "description": "RENDIMENTO INVEST FACIL",
+    "category": "Receita Não Operacional",
+    "subcategory": "Rendimentos Aplicações",
+    "bank": "bradesco"
+  },
+  {
+    "id": "seed-br-cesta",
+    "name": "Tarifa cesta PJ",
+    "text": "CESTA",
+    "types": [
+      "Tarifa bancária"
+    ],
+    "kind": "expense",
+    "description": "TARIFA CESTA PJ",
+    "category": "Financeiro_(Variável)",
+    "subcategory": "Tarifa de CONTA CORRENTE PJ (cestas)",
+    "bank": "bradesco"
+  },
+  {
+    "id": "seed-br-tarifa-pix",
+    "name": "Tarifa de Pix",
+    "text": "TRANSF PGTO PIX",
+    "types": [
+      "Tarifa bancária"
+    ],
+    "kind": "expense",
+    "description": "TARIFA DE PIX",
+    "category": "Financeiro_(Variável)",
+    "subcategory": "Tarifa de PIX",
+    "bank": "bradesco"
+  },
+  {
+    "id": "seed-br-tributo",
+    "name": "Imposto SEFAZ",
+    "text": "SEFAZ",
+    "types": [
+      "Pagamento de tributo"
+    ],
+    "kind": "expense",
+    "description": "IMPOSTO SEFAZ (DAR)",
+    "category": "Tributos",
+    "subcategory": "Imposto",
+    "bank": "bradesco"
   }
 ]

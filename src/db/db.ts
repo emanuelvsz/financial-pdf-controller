@@ -10,6 +10,8 @@ export type ImportRecord = {
   id?: number;
   createdAt: string;
   fileName: string;
+  /** Account of the statement (CONTA/CARTÃO in the sheet). */
+  account?: string;
   /** SHA-256 of the PDF: the same file imported twice is detected. */
   fileHash: string;
   periodFrom: string | null;

@@ -41,3 +41,35 @@ describe.skipIf(!existsSync(PDF) || !existsSync(XLS))('pipeline on real files', 
     console.log(rows.filter((r) => !dups.has(r)).slice(0, 40).map((r) => `${r.date} ${r.kind} ${r.cents} | ${r.description} | ${r.category}/${r.subcategory} | ${r.counterAccount} [${r.source}]`).join('\n'));
   });
 });
+
+describe.skipIf(!existsSync('fixtures/extrato-bradesco.pdf') || !existsSync(XLS))('pipeline on the Bradesco statement', () => {
+  it('classifies with Bradesco rules and never posts the other bank leg', async () => {
+    const { parseStatementPdf } = await import('@/lib/parsers');
+    const st = await parseStatementPdf(new Uint8Array(readFileSync('fixtures/extrato-bradesco.pdf')), pdfjs);
+    const history = readLancamento(openWorkbook(new Uint8Array(readFileSync(XLS))));
+    const valid = new Set(categories.map((c) => c.name));
+    const rows = st.transactions.map((t) => ({
+      ...classify(t, { account: st.account, bank: st.bank, rules: rules as Rule[], history, validCategories: valid }),
+      selected: true,
+      duplicate: false,
+    }));
+    expect(rows.every((r) => r.account === 'BRADESCO')).toBe(true);
+    for (const r of rows) if (r.category) expect(valid.has(r.category)).toBe(true);
+    const lines = toSheetLines(rows);
+    // Only the Bradesco leg of transfers (Inter and Bradesco are both imported).
+    expect(lines.every((l) => l.account === 'BRADESCO')).toBe(true);
+    const by = (k: string) => rows.filter((r) => r.raw.type === k);
+    expect(by('Rentabilidade invest fácil').every((r) => r.category === 'Receita Não Operacional')).toBe(true);
+    expect(by('Pagamento de tributo')[0]).toMatchObject({ category: 'Tributos', subcategory: 'Imposto', description: 'IMPOSTO SEFAZ (DAR)' });
+    expect(by('Tarifa bancária').every((r) => r.category === 'Financeiro_(Variável)')).toBe(true);
+    const self = rows.filter((r) => r.kind === 'transfer');
+    expect(self.length).toBeGreaterThan(5);
+    console.log({
+      total: rows.length,
+      transfers: self.length,
+      uncategorized: rows.filter((r) => r.kind !== 'transfer' && !r.category).length,
+      duplicatesInSheet: findDuplicates(rows, history).size,
+    });
+    console.log(rows.filter((r) => r.kind !== 'income' || r.cents < 10).slice(0, 14).map((r) => `${r.date} ${r.kind} ${r.cents} | ${r.description} | ${r.category}/${r.subcategory}`).join('\n'));
+  });
+});
