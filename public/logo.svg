@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 200" role="img" aria-label="Lira Locações">
+  <defs>
+    <linearGradient id="navy" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2f6196"/><stop offset="1" stop-color="#16365a"/></linearGradient>
+    <linearGradient id="orange" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffa63d"/><stop offset="1" stop-color="#e2631a"/></linearGradient>
+    <linearGradient id="red" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f2603f"/><stop offset="1" stop-color="#c22c1c"/></linearGradient>
+    <linearGradient id="letters" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffb347"/><stop offset=".55" stop-color="#f08a24"/><stop offset="1" stop-color="#d9601a"/></linearGradient>
+  </defs>
+
+  <!-- four service tiles -->
+  <g stroke="#fff" stroke-width="3">
+    <rect x="8" y="6" width="84" height="64" rx="9" fill="url(#navy)"/>
+    <rect x="108" y="6" width="84" height="64" rx="9" fill="url(#orange)"/>
+    <rect x="208" y="6" width="84" height="64" rx="9" fill="url(#navy)"/>
+    <rect x="308" y="6" width="84" height="64" rx="9" fill="url(#red)"/>
+  </g>
+  <g fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+    <!-- scaffolding -->
+    <path d="M30 14v50M70 14v50M30 24h40M30 38h40M30 52h40M30 24l40 14M30 38l40 14"/>
+    <!-- spotlight on tripod -->
+    <circle cx="150" cy="30" r="12"/><path d="M142 22l16 16M150 42v18M138 62l12-8 12 8"/>
+    <!-- plate compactor -->
+    <path d="M238 20l22-6 6 8M250 22v22M240 44h30v8h-34zM234 52h40v8h-40z"/>
+    <!-- wheelbarrow -->
+    <path d="M326 28h48l-8 22h-30zM330 28l-6-8M374 28l8-8M350 50v6"/>
+    <circle cx="340" cy="58" r="5" fill="#fff"/>
+  </g>
+
+  <!-- wordmark -->
+  <text x="200" y="154" text-anchor="middle" textLength="380" lengthAdjust="spacingAndGlyphs"
+        font-family="'Arial Black', Impact, 'Helvetica Neue', Arial, sans-serif" font-weight="900" font-size="98"
+        fill="url(#letters)" stroke="#fff" stroke-width="5" paint-order="stroke">LIRA</text>
+  <text x="200" y="188" text-anchor="middle" textLength="250" lengthAdjust="spacing"
+        font-family="'Arial Black', Impact, Arial, sans-serif" font-weight="900" font-size="24"
+        fill="#16365a" stroke="#fff" stroke-width="3" paint-order="stroke">LOCAÇÕES</text>
+</svg>

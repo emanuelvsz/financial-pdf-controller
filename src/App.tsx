@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Toaster } from 'sonner';
-import { FileUp, History, ListChecks, Tags, Wallet } from 'lucide-react';
+import { FileUp, History, ListChecks, Tags } from 'lucide-react';
 import { ensureSeeded } from '@/db/db';
 import { initBackup } from '@/db/backup';
 import { cn } from '@/lib/utils';
@@ -44,14 +44,9 @@ export function App() {
   return (
     <div className="flex min-h-screen">
       <aside className="bg-card hidden w-60 shrink-0 flex-col border-r md:flex">
-        <div className="flex items-center gap-2.5 px-5 py-5">
-          <div className="bg-primary text-primary-foreground grid size-9 place-items-center rounded-lg">
-            <Wallet className="size-5" />
-          </div>
-          <div className="leading-tight">
-            <p className="text-sm font-semibold">Controle Financeiro</p>
-            <p className="text-muted-foreground text-xs">Lira Locações</p>
-          </div>
+        <div className="flex flex-col items-center px-5 pt-4 pb-5 text-center">
+          <img src="/logo.svg" alt="Lira Locações" className="w-28" />
+          <p className="text-muted-foreground mt-2 text-xs font-medium">Controle Financeiro</p>
         </div>
         <nav className="flex flex-col gap-5 px-3">
           {SECTIONS.map((section) => (
