@@ -36,29 +36,29 @@
 /* Dark theme: same roles as :root, tuned for a dark money-green look. */
 .dark {
   color-scheme: dark;
-  --background: #0d1613;
-  --foreground: #e3ede8;
-  --card: #14201c;
-  --card-foreground: #e3ede8;
+  --background: #080808;
+  --foreground: #ededed;
+  --card: #111111;
+  --card-foreground: #ededed;
   --primary: #2fae84;
   --primary-foreground: #03261b;
-  --primary-soft: #173a2f;
-  --secondary: #1a2924;
-  --secondary-foreground: #e3ede8;
-  --muted: #1a2924;
-  --muted-foreground: #90a69d;
-  --accent: #173a2f;
-  --accent-foreground: #8fe3c3;
+  --primary-soft: #15211c;
+  --secondary: #1a1a1a;
+  --secondary-foreground: #ededed;
+  --muted: #1a1a1a;
+  --muted-foreground: #9b9b9b;
+  --accent: #15211c;
+  --accent-foreground: #7fd9b8;
   --destructive: #f07a73;
-  --destructive-soft: #3b1c1a;
+  --destructive-soft: #2c1615;
   --warning: #f2ab5c;
-  --warning-soft: #3a2a12;
+  --warning-soft: #2b2010;
   --success: #4cc791;
-  --success-soft: #173a2f;
+  --success-soft: #15211c;
   --info: #70b3f2;
-  --info-soft: #15283d;
-  --border: #24352f;
-  --input: #30453c;
+  --info-soft: #111f2e;
+  --border: #262626;
+  --input: #333333;
   --ring: #2fae84;
 }
 
